@@ -18,6 +18,7 @@
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
       --warn-border: #f59e0b;
+      --danger-color: #dc2626;
     }
 
     * {
@@ -29,7 +30,7 @@
       background-color: var(--bg-color);
       color: var(--text-main);
       margin: 0;
-      padding: 16px;
+      padding: 12px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -39,26 +40,26 @@
     .container {
       background-color: var(--card-bg);
       width: 100%;
-      max-width: 600px;
-      padding: 24px 20px;
+      max-width: 640px;
+      padding: 18px 16px;
       border-radius: 16px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-    /* 頂部頁籤切換 */
+    /* 頂部三頁籤切換 */
     .tabs {
       display: flex;
-      gap: 10px;
-      margin-bottom: 24px;
+      gap: 6px;
+      margin-bottom: 18px;
       background-color: #e5e7eb;
-      padding: 6px;
+      padding: 5px;
       border-radius: 12px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 12px 10px;
-      font-size: 18px;
+      padding: 10px 6px;
+      font-size: 16px;
       font-weight: 700;
       border: none;
       border-radius: 8px;
@@ -66,6 +67,7 @@
       background-color: transparent;
       color: #4b5563;
       transition: all 0.2s;
+      white-space: nowrap;
     }
 
     .tab-btn.active {
@@ -83,15 +85,15 @@
     }
 
     .form-group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     label {
       display: block;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       color: var(--text-label);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     input[type="text"],
@@ -100,8 +102,8 @@
     select,
     textarea {
       width: 100%;
-      padding: 14px 16px;
-      font-size: 18px;
+      padding: 12px 14px;
+      font-size: 17px;
       border: 2px solid var(--border-color);
       border-radius: 10px;
       background-color: #fff;
@@ -124,7 +126,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 75px;
+      min-height: 68px;
     }
 
     /* 墊支區塊樣式 */
@@ -132,8 +134,8 @@
       background-color: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 24px;
+      padding: 14px;
+      margin-bottom: 20px;
     }
 
     .checkbox-wrapper {
@@ -144,22 +146,22 @@
     }
 
     .checkbox-wrapper input[type="checkbox"] {
-      width: 24px;
-      height: 24px;
-      margin-right: 12px;
+      width: 22px;
+      height: 22px;
+      margin-right: 10px;
       accent-color: var(--primary-color);
       cursor: pointer;
     }
 
     .checkbox-wrapper span {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
     }
 
     .advance-details {
       display: none;
-      margin-top: 14px;
-      padding-top: 14px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed #cbd5e1;
     }
 
@@ -168,18 +170,18 @@
     }
 
     .reimbursed-box {
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 10px;
+      padding: 10px 12px;
       background-color: #eff6ff;
       border: 1.5px solid #bfdbfe;
       border-radius: 8px;
     }
 
     .reimbursed-label {
-      font-size: 15px;
+      font-size: 14px;
       color: #1e40af;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .reimbursed-input {
@@ -187,14 +189,14 @@
       color: #1e3a8a !important;
       font-weight: 700;
       border-color: #93c5fd !important;
-      padding: 10px 14px !important;
-      font-size: 17px !important;
+      padding: 8px 12px !important;
+      font-size: 16px !important;
     }
 
     button.primary-btn {
       width: 100%;
-      padding: 16px;
-      font-size: 20px;
+      padding: 15px;
+      font-size: 19px;
       font-weight: 700;
       color: #ffffff;
       background-color: var(--primary-color);
@@ -208,20 +210,16 @@
       background-color: var(--primary-hover);
     }
 
-    button.primary-btn:active {
-      transform: scale(0.98);
-    }
-
     button.primary-btn:disabled {
       background-color: #9ca3af;
       cursor: not-allowed;
     }
 
     #status-message {
-      margin-top: 16px;
-      padding: 14px;
+      margin-top: 14px;
+      padding: 12px;
       border-radius: 10px;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       text-align: center;
       display: none;
@@ -237,27 +235,42 @@
       color: #991b1b;
     }
 
-    /* 墊支清單樣式 */
+    /* 篩選與統計工具列 */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-bar select {
+      flex: 1;
+      min-width: 140px;
+      padding: 9px 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
     .summary-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background-color: #eff6ff;
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
       border: 1.5px solid #bfdbfe;
     }
 
     .summary-text {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: #1e3a8a;
     }
 
     .refresh-btn {
-      padding: 8px 14px;
-      font-size: 16px;
+      padding: 6px 12px;
+      font-size: 15px;
       font-weight: 600;
       background-color: #ffffff;
       color: var(--primary-color);
@@ -266,62 +279,84 @@
       cursor: pointer;
     }
 
-    .advance-card {
-      border: 2px solid #e5e7eb;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+    /* 精簡型電子卡片設計（可同螢幕顯示更多項目） */
+    .compact-card {
+      border: 1.5px solid #e5e7eb;
+      border-left: 5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
       background-color: #fff;
-      transition: all 0.2s;
     }
 
-    .advance-card.unpaid {
-      border-left: 6px solid var(--warn-border);
+    .compact-card.unpaid {
+      border-left-color: var(--warn-border);
       background-color: #fffbeb;
     }
 
-    .advance-card.paid {
-      border-left: 6px solid #10b981;
+    .compact-card.paid {
+      border-left-color: #10b981;
       background-color: #f9fafb;
-      opacity: 0.85;
     }
 
-    .card-header {
+    .card-row-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 8px;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .card-title {
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 700;
       color: var(--text-main);
+      word-break: break-word;
     }
 
     .card-amount {
-      font-size: 20px;
+      font-size: 17px;
       font-weight: 800;
+      color: #1f2937;
+      white-space: nowrap;
+    }
+
+    .compact-card.unpaid .card-amount {
       color: #dc2626;
     }
 
-    .advance-card.paid .card-amount {
+    .compact-card.paid .card-amount {
       color: #059669;
     }
 
     .card-meta {
-      font-size: 15px;
+      font-size: 14px;
       color: #4b5563;
-      line-height: 1.5;
-      margin-bottom: 12px;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #e5e7eb;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 14px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 13px;
       font-weight: 700;
+    }
+
+    .badge-normal {
+      background-color: #e2e8f0;
+      color: #334155;
     }
 
     .badge-unpaid {
@@ -334,41 +369,138 @@
       color: var(--success-text);
     }
 
-    .check-reimburse-btn {
-      width: 100%;
-      padding: 12px;
-      font-size: 17px;
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
-      background-color: #10b981;
+      border-radius: 6px;
       border: none;
-      border-radius: 8px;
       cursor: pointer;
     }
 
-    .check-reimburse-btn:hover {
-      background-color: #059669;
+    .btn-reimburse {
+      background-color: #10b981;
+      color: white;
     }
 
-    .check-reimburse-btn:disabled {
-      background-color: #9ca3af;
+    .btn-edit {
+      background-color: #e0e7ff;
+      color: #1d4ed8;
+    }
+
+    .btn-delete {
+      background-color: #fee2e2;
+      color: #dc2626;
+    }
+
+    .btn-sm:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .loading-text {
       text-align: center;
-      font-size: 18px;
+      font-size: 16px;
       color: #6b7280;
-      padding: 30px 0;
+      padding: 24px 0;
+    }
+
+    /* 修改記錄彈出視窗 (Modal) */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.55);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 16px;
+      padding: 20px 18px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #e5e7eb;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      color: #6b7280;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 13px;
+      font-size: 17px;
+      font-weight: 700;
+      background-color: #e5e7eb;
+      color: #374151;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      flex: 2;
+      padding: 13px;
+      font-size: 17px;
+      font-weight: 700;
+      background-color: var(--primary-color);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
 <div class="container">
-  <!-- 頂部功能分頁切換 -->
+  <!-- 頂部功能三頁籤 -->
   <div class="tabs">
     <button type="button" class="tab-btn active" onclick="switchTab('entry')">📝 新增開支</button>
-    <button type="button" class="tab-btn" onclick="switchTab('list')">📋 墊支清單管理</button>
+    <button type="button" class="tab-btn" onclick="switchTab('advance')">⏳ 墊支管理</button>
+    <button type="button" class="tab-btn" onclick="switchTab('all')">📊 全部記錄</button>
   </div>
 
   <!-- 分頁 1：新增開支表單 -->
@@ -382,35 +514,14 @@
       <div class="form-group">
         <label for="category">支付組別 *</label>
         <select id="category" required>
-          <option value="" disabled selected>請選擇支付組別...</option>
-          <option value="D&T">D&T</option>
-          <option value="SCR">SCR</option>
-          <option value="SM">SM</option>
-          <option value="科學園">科學園</option>
-          <option value="工程部">工程部</option>
-          <option value="LE科">LE科</option>
-          <option value="Office">Office</option>
-          <option value="小學訪校">小學訪校</option>
-          <option value="海陸空">海陸空</option>
-          <option value="其外活動(OC)">其外活動(OC)</option>
-          <option value="Others">Others</option>
+          <option value="" disabled selected>載入組別清單中...</option>
         </select>
       </div>
 
       <div class="form-group">
         <label for="budget">支出預算 *</label>
         <select id="budget" required>
-          <option value="" disabled selected>請選擇支出預算...</option>
-          <option value="Application">Application</option>
-          <option value="Additional">Additional</option>
-          <option value="F&E">F&E</option>
-          <option value="Sch & Class">Sch & Class</option>
-          <option value="SMI Fee">SMI Fee</option>
-          <option value="Air-Cond. Grant">Air-Cond. Grant</option>
-          <option value="D&T Subject. Grant">D&T Subject. Grant</option>
-          <option value="Others">Others</option>
-          <option value="OC">OC</option>
-          <option value="002">002</option>
+          <option value="" disabled selected>載入預算清單中...</option>
         </select>
       </div>
 
@@ -434,7 +545,6 @@
         <textarea id="remarks" placeholder="可填寫單據編號或其他補充（選填）"></textarea>
       </div>
 
-      <!-- 墊支專屬區塊（已移除墊支人輸入） -->
       <div class="advance-box">
         <label class="checkbox-wrapper">
           <input type="checkbox" id="isAdvance">
@@ -460,20 +570,116 @@
   </div>
 
   <!-- 分頁 2：墊支清單管理 -->
-  <div id="tab-list" class="tab-content">
+  <div id="tab-advance" class="tab-content">
     <div class="summary-bar">
       <div class="summary-text" id="unpaidSummary">未取回總額：$0.00</div>
-      <button type="button" class="refresh-btn" onclick="loadAdvanceList()">🔄 重新整理</button>
+      <button type="button" class="refresh-btn" onclick="fetchAllData()">🔄 重新整理</button>
     </div>
     <div id="advanceListContainer">
-      <div class="loading-text">點擊上方重新整理載入墊支清單...</div>
+      <div class="loading-text">⏳ 載入中...</div>
+    </div>
+  </div>
+
+  <!-- 分頁 3：全部資料記錄（含支付組別篩選） -->
+  <div id="tab-all" class="tab-content">
+    <div class="filter-bar">
+      <select id="filterCategory" onchange="renderAllRecords()">
+        <option value="ALL">🏷️ 所有支付組別</option>
+      </select>
+      <select id="filterType" onchange="renderAllRecords()">
+        <option value="ALL">📋 全部類型</option>
+        <option value="ADVANCE">💰 僅看墊支項目</option>
+        <option value="NORMAL">🧾 僅看非墊支項目</option>
+      </select>
+    </div>
+    <div class="summary-bar">
+      <div class="summary-text" id="allSummary">篩選總額：$0.00 (0 筆)</div>
+      <button type="button" class="refresh-btn" onclick="fetchAllData()">🔄 重新整理</button>
+    </div>
+    <div id="allListContainer">
+      <div class="loading-text">⏳ 載入中...</div>
     </div>
   </div>
 </div>
 
+<!-- 修改記錄彈出視窗 -->
+<div id="editModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>✏️ 修改開支記錄</h2>
+      <button type="button" class="close-modal" onclick="closeEditModal()">&times;</button>
+    </div>
+    <form id="editForm">
+      <input type="hidden" id="editRowIndex">
+      
+      <div class="form-group">
+        <label for="editInputDate">輸入日期 *</label>
+        <input type="date" id="editInputDate" required>
+      </div>
+
+      <div class="form-group">
+        <label for="editCategory">支付組別 *</label>
+        <select id="editCategory" required></select>
+      </div>
+
+      <div class="form-group">
+        <label for="editBudget">支出預算 *</label>
+        <select id="editBudget" required></select>
+      </div>
+
+      <div class="form-group">
+        <label for="editItem">物品內容 *</label>
+        <input type="text" id="editItem" required>
+      </div>
+
+      <div class="form-group">
+        <label for="editCompany">購買公司 / 商戶 *</label>
+        <input type="text" id="editCompany" required>
+      </div>
+
+      <div class="form-group">
+        <label for="editAmount">總金額 ($) *</label>
+        <input type="number" id="editAmount" step="0.01" min="0" inputmode="decimal" required>
+      </div>
+
+      <div class="form-group">
+        <label for="editRemarks">備註</label>
+        <textarea id="editRemarks"></textarea>
+      </div>
+
+      <div class="advance-box" style="margin-bottom: 10px;">
+        <label class="checkbox-wrapper">
+          <input type="checkbox" id="editIsAdvance">
+          <span>是否墊支</span>
+        </label>
+
+        <div id="editAdvanceDetails" class="advance-details">
+          <label class="checkbox-wrapper">
+            <input type="checkbox" id="editIsReimbursed">
+            <span>是否已取回墊支</span>
+          </label>
+          
+          <div id="editReimbursedDateDisplay" class="reimbursed-box" style="display: none;">
+            <div class="reimbursed-label">取回墊支日期及時間：</div>
+            <input type="text" id="editReimbursedDateTime" class="reimbursed-input" readonly>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="closeEditModal()">取消</button>
+        <button type="submit" id="saveEditBtn" class="btn-save">儲存修改</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
-  // ⚠️ 請將下方引號內的文字替換為你的 Google Apps Script 網頁應用程式網址
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcO8cKjJASErpZ6yY7jR3Oc3XRuH6H2z9Z3-mnHNoau0OSQFIV5KqFVuMsBUFrtZja3A/exec";
+
+  let allRecordsCache = [];
+  let configCategories = ["D&T", "SCR", "SM", "科學園", "工程部", "LE科", "Office", "小學訪校", "海陸空", "其外活動(OC)", "Others"];
+  let configBudgets = ["Application", "Additional", "F&E", "Sch & Class", "SMI Fee", "Air-Cond. Grant", "D&T Subject. Grant", "Others", "OC", "002"];
 
   const inputDateField = document.getElementById('inputDate');
   const isAdvanceCheckbox = document.getElementById('isAdvance');
@@ -494,23 +700,78 @@
     return `${year}-${month}-${day}`;
   }
 
-  // 取得本地精確日期及時間 (YYYY-MM-DD HH:mm:ss)
+  // 取得本地日期及時間，僅精確至時與分 (YYYY-MM-DD HH:mm)
   function getNowLocalDateTime() {
     const now = new Date();
     const datePart = getTodayLocalDate();
     const hours = String(now.getHours()).padStart(2, '0');
     const minutes = String(now.getMinutes()).padStart(2, '0');
-    const seconds = String(now.getSeconds()).padStart(2, '0');
-    return `${datePart} ${hours}:${minutes}:${seconds}`;
+    return `${datePart} ${hours}:${minutes}`;
   }
 
-  // 初始化輸入日期
+  // 清除任何殘留的 GMT+0800 文字，僅保留 YYYY-MM-DD HH:mm
+  function cleanTimeText(str) {
+    if (!str) return "";
+    let s = String(str).trim();
+    if (s.includes("GMT")) {
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        const h = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        return `${y}-${m}-${day} ${h}:${min}`;
+      }
+    }
+    if (s.length >= 16) return s.substring(0, 16);
+    return s;
+  }
+
   function initDefaultDate() {
     inputDateField.value = getTodayLocalDate();
   }
   initDefaultDate();
 
-  // 切換頁籤
+  // 動態填入「支付組別」與「支出預算」下拉選單（包含新增表單、修改視窗、篩選器）
+  function populateDropdowns() {
+    const catSelect = document.getElementById('category');
+    const editCatSelect = document.getElementById('editCategory');
+    const filterCatSelect = document.getElementById('filterCategory');
+    const currentFilter = filterCatSelect.value;
+
+    catSelect.innerHTML = '<option value="" disabled selected>請選擇支付組別...</option>';
+    editCatSelect.innerHTML = '';
+    filterCatSelect.innerHTML = '<option value="ALL">🏷️ 所有支付組別</option>';
+
+    configCategories.forEach(cat => {
+      catSelect.innerHTML += `<option value="${cat}">${cat}</option>`;
+      editCatSelect.innerHTML += `<option value="${cat}">${cat}</option>`;
+      filterCatSelect.innerHTML += `<option value="${cat}">${cat}</option>`;
+    });
+
+    if (currentFilter && [...filterCatSelect.options].some(o => o.value === currentFilter)) {
+      filterCatSelect.value = currentFilter;
+    }
+
+    const budSelect = document.getElementById('budget');
+    const editBudSelect = document.getElementById('editBudget');
+    budSelect.innerHTML = '<option value="" disabled selected>請選擇支出預算...</option>';
+    editBudSelect.innerHTML = '';
+
+    configBudgets.forEach(bud => {
+      budSelect.innerHTML += `<option value="${bud}">${bud}</option>`;
+      editBudSelect.innerHTML += `<option value="${bud}">${bud}</option>`;
+    });
+  }
+
+  // 頁面載入時先渲染預設選單，再向 Google Sheet 同步後台最新清單
+  populateDropdowns();
+  window.addEventListener('DOMContentLoaded', () => {
+    fetchAllData();
+  });
+
+  // 切換頂部頁籤
   function switchTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
@@ -518,14 +779,20 @@
     if (tabName === 'entry') {
       document.querySelectorAll('.tab-btn')[0].classList.add('active');
       document.getElementById('tab-entry').classList.add('active');
-    } else {
+    } else if (tabName === 'advance') {
       document.querySelectorAll('.tab-btn')[1].classList.add('active');
-      document.getElementById('tab-list').classList.add('active');
-      loadAdvanceList();
+      document.getElementById('tab-advance').classList.add('active');
+      if (allRecordsCache.length === 0) fetchAllData();
+      else renderAdvanceList();
+    } else {
+      document.querySelectorAll('.tab-btn')[2].classList.add('active');
+      document.getElementById('tab-all').classList.add('active');
+      if (allRecordsCache.length === 0) fetchAllData();
+      else renderAllRecords();
     }
   }
 
-  // 切換「是否墊支」顯示邏輯
+  // 新增表單的墊支勾選互動
   isAdvanceCheckbox.addEventListener('change', function() {
     if (this.checked) {
       advanceDetails.classList.add('active');
@@ -537,7 +804,6 @@
     }
   });
 
-  // 勾選「是否已取回墊支」自動填入日期與時間
   isReimbursedCheckbox.addEventListener('change', function() {
     if (this.checked) {
       reimbursedDateTimeInput.value = getNowLocalDateTime();
@@ -548,17 +814,12 @@
     }
   });
 
-  // 新增開支送出
+  // 送出新增開支
   form.addEventListener('submit', function(e) {
     e.preventDefault();
 
-    if (SCRIPT_URL.includes("請在此貼上")) {
-      alert("請先在 HTML 程式碼中設定您的 Google Apps Script 網址！");
-      return;
-    }
-
     submitBtn.disabled = true;
-    submitBtn.textContent = "資料傳送中，請稍候...";
+    submitBtn.textContent = "資料傳送中...";
     statusMsg.style.display = "none";
 
     const payload = {
@@ -580,7 +841,7 @@
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(payload)
     })
-    .then(response => response.json())
+    .then(res => res.json())
     .then(data => {
       if (data.status === "success") {
         statusMsg.textContent = "✅ 記錄已成功寫入 Google Sheet！";
@@ -592,12 +853,13 @@
         advanceDetails.classList.remove('active');
         reimbursedDateDisplay.style.display = 'none';
         reimbursedDateTimeInput.value = '';
+        fetchAllData(); // 背景同步最新資料
       } else {
         throw new Error(data.message || "寫入失敗");
       }
     })
-    .catch(error => {
-      statusMsg.textContent = "❌ 傳送失敗：" + error.message;
+    .catch(err => {
+      statusMsg.textContent = "❌ 傳送失敗：" + err.message;
       statusMsg.className = "status-error";
       statusMsg.style.display = "block";
     })
@@ -607,79 +869,140 @@
     });
   });
 
-  // 載入墊支清單
-  function loadAdvanceList() {
-    if (SCRIPT_URL.includes("請在此貼上")) {
-      alert("請先設定您的 Google Apps Script 網址！");
-      return;
-    }
-
-    const container = document.getElementById('advanceListContainer');
-    container.innerHTML = '<div class="loading-text">⏳ 正在從 Google Sheet 讀取墊支資料...</div>';
+  // 向 Google Sheet 讀取全部資料與後台設定
+  function fetchAllData() {
+    document.getElementById('advanceListContainer').innerHTML = '<div class="loading-text">⏳ 正在同步 Google Sheet 資料...</div>';
+    document.getElementById('allListContainer').innerHTML = '<div class="loading-text">⏳ 正在同步 Google Sheet 資料...</div>';
 
     fetch(SCRIPT_URL)
-      .then(response => response.json())
-      .then(res => {
-        if (res.status !== "success") throw new Error(res.message);
+      .then(res => res.json())
+      .then(data => {
+        if (data.status !== "success") throw new Error(data.message);
 
-        const list = res.data;
-        if (list.length === 0) {
-          container.innerHTML = '<div class="loading-text">目前沒有任何墊支記錄。</div>';
-          document.getElementById('unpaidSummary').textContent = "未取回總額：$0.00";
-          return;
+        // 更新後台選項清單
+        if (data.config) {
+          if (data.config.categories && data.config.categories.length > 0) {
+            configCategories = data.config.categories;
+          }
+          if (data.config.budgets && data.config.budgets.length > 0) {
+            configBudgets = data.config.budgets;
+          }
+          populateDropdowns();
         }
 
-        // 排序：未取回的排在最上面，已取回的排在下面
-        list.sort((a, b) => Number(a.isReimbursed) - Number(b.isReimbursed));
-
-        let unpaidTotal = 0;
-        let html = '';
-
-        list.forEach(item => {
-          if (!item.isReimbursed) {
-            unpaidTotal += Number(item.amount || 0);
-          }
-
-          const cardClass = item.isReimbursed ? 'paid' : 'unpaid';
-          const statusBadge = item.isReimbursed 
-            ? `<span class="badge badge-paid">✅ 已取回 (${item.reimbursedDate})</span>`
-            : `<span class="badge badge-unpaid">⏳ 未取回墊支</span>`;
-
-          const actionButton = !item.isReimbursed 
-            ? `<button type="button" class="check-reimburse-btn" onclick="markAsReimbursed(${item.rowIndex}, this)">☑️ 確認已取回墊支</button>`
-            : '';
-
-          html += `
-            <div class="advance-card ${cardClass}">
-              <div class="card-header">
-                <div class="card-title">${item.item}</div>
-                <div class="card-amount">$${Number(item.amount).toFixed(2)}</div>
-              </div>
-              <div class="card-meta">
-                📅 日期：${item.inputDate} ｜ 🏢 商戶：${item.company}<br>
-                🏷️ 組別：${item.category} ｜ 💰 預算：${item.budget}<br>
-                ${item.remarks ? `📝 備註：${item.remarks}<br>` : ''}
-                <div style="margin-top: 6px;">${statusBadge}</div>
-              </div>
-              ${actionButton}
-            </div>
-          `;
-        });
-
-        document.getElementById('unpaidSummary').textContent = `未取回總額：$${unpaidTotal.toFixed(2)}`;
-        container.innerHTML = html;
+        allRecordsCache = data.records || [];
+        renderAdvanceList();
+        renderAllRecords();
       })
       .catch(err => {
-        container.innerHTML = `<div class="loading-text" style="color:#dc2626;">❌ 讀取失敗：${err.message}</div>`;
+        const errHtml = `<div class="loading-text" style="color:#dc2626;">❌ 讀取失敗：${err.message}</div>`;
+        document.getElementById('advanceListContainer').innerHTML = errHtml;
+        document.getElementById('allListContainer').innerHTML = errHtml;
       });
   }
 
-  // 點擊清單中的「確認已取回墊支」
-  function markAsReimbursed(rowIndex, btnElement) {
-    const nowTime = getNowLocalDateTime();
-    if (!confirm(`確定將此項目標記為「已取回墊支」？\n系統將自動記錄取回時間：${nowTime}`)) {
+  // 產生精簡版電子卡片 HTML
+  function buildCardHTML(rec, showReimburseBtn) {
+    const cleanReimbTime = cleanTimeText(rec.reimbursedDate);
+    let cardClass = '';
+    let badgeHtml = '';
+
+    if (!rec.isAdvance) {
+      badgeHtml = `<span class="badge badge-normal">一般開支</span>`;
+    } else if (rec.isReimbursed) {
+      cardClass = 'paid';
+      badgeHtml = `<span class="badge badge-paid">✅ 已取回 (${cleanReimbTime})</span>`;
+    } else {
+      cardClass = 'unpaid';
+      badgeHtml = `<span class="badge badge-unpaid">⏳ 未取回墊支</span>`;
+    }
+
+    const reimburseBtnHtml = (showReimburseBtn && rec.isAdvance && !rec.isReimbursed)
+      ? `<button type="button" class="btn-sm btn-reimburse" onclick="markAsReimbursed(${rec.rowIndex}, this)">☑️ 已取回</button>`
+      : '';
+
+    return `
+      <div class="compact-card ${cardClass}">
+        <div class="card-row-top">
+          <div class="card-title">${rec.item}</div>
+          <div class="card-amount">$${Number(rec.amount).toFixed(2)}</div>
+        </div>
+        <div class="card-meta">
+          📅 ${rec.inputDate} ｜ 🏷️ ${rec.category} (${rec.budget}) ｜ 🏢 ${rec.company}
+          ${rec.remarks ? `<br>📝 ${rec.remarks}` : ''}
+        </div>
+        <div class="card-footer">
+          <div>${badgeHtml}</div>
+          <div class="card-actions">
+            ${reimburseBtnHtml}
+            <button type="button" class="btn-sm btn-edit" onclick="openEditModal(${rec.rowIndex})">✏️ 修改</button>
+            <button type="button" class="btn-sm btn-delete" onclick="deleteRecord(${rec.rowIndex}, '${rec.item.replace(/'/g, "\\'")}', this)">🗑️ 取消</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 渲染「分頁 2：墊支管理」
+  function renderAdvanceList() {
+    const container = document.getElementById('advanceListContainer');
+    const advances = allRecordsCache.filter(r => r.isAdvance);
+
+    if (advances.length === 0) {
+      container.innerHTML = '<div class="loading-text">目前沒有任何墊支記錄。</div>';
+      document.getElementById('unpaidSummary').textContent = "未取回總額：$0.00";
       return;
     }
+
+    // 未取回排前面，已取回排後面
+    advances.sort((a, b) => Number(a.isReimbursed) - Number(b.isReimbursed));
+
+    let unpaidTotal = 0;
+    let html = '';
+    advances.forEach(rec => {
+      if (!rec.isReimbursed) unpaidTotal += Number(rec.amount || 0);
+      html += buildCardHTML(rec, true);
+    });
+
+    document.getElementById('unpaidSummary').textContent = `未取回總額：$${unpaidTotal.toFixed(2)}`;
+    container.innerHTML = html;
+  }
+
+  // 渲染「分頁 3：全部記錄（含支付組別篩選）」
+  function renderAllRecords() {
+    const container = document.getElementById('allListContainer');
+    const selectedCat = document.getElementById('filterCategory').value;
+    const selectedType = document.getElementById('filterType').value;
+
+    const filtered = allRecordsCache.filter(rec => {
+      const matchCat = (selectedCat === "ALL" || rec.category === selectedCat);
+      const matchType = (selectedType === "ALL") ||
+                        (selectedType === "ADVANCE" && rec.isAdvance) ||
+                        (selectedType === "NORMAL" && !rec.isAdvance);
+      return matchCat && matchType;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="loading-text">沒有符合篩選條件的開支記錄。</div>';
+      document.getElementById('allSummary').textContent = "篩選總額：$0.00 (0 筆)";
+      return;
+    }
+
+    let total = 0;
+    let html = '';
+    filtered.forEach(rec => {
+      total += Number(rec.amount || 0);
+      html += buildCardHTML(rec, true);
+    });
+
+    document.getElementById('allSummary').textContent = `篩選總額：$${total.toFixed(2)} (${filtered.length} 筆)`;
+    container.innerHTML = html;
+  }
+
+  // 快速勾選「已取回墊支」
+  function markAsReimbursed(rowIndex, btnElement) {
+    const nowTime = getNowLocalDateTime();
+    if (!confirm(`確定標記為「已取回墊支」？\n取回時間將記錄為：${nowTime}`)) return;
 
     btnElement.disabled = true;
     btnElement.textContent = "更新中...";
@@ -693,21 +1016,170 @@
         reimbursedDateTime: nowTime
       })
     })
-    .then(response => response.json())
+    .then(res => res.json())
     .then(data => {
-      if (data.status === "success") {
-        // 重新整理清單顯示最新狀態
-        loadAdvanceList();
-      } else {
-        throw new Error(data.message || "更新失敗");
-      }
+      if (data.status === "success") fetchAllData();
+      else throw new Error(data.message);
     })
     .catch(err => {
       alert("❌ 更新失敗：" + err.message);
       btnElement.disabled = false;
-      btnElement.textContent = "☑️ 確認已取回墊支";
+      btnElement.textContent = "☑️ 已取回";
     });
   }
+
+  // 刪除（取消）記錄
+  function deleteRecord(rowIndex, itemName, btnElement) {
+    if (!confirm(`⚠️ 確定要取消並刪除這筆記錄嗎？\n項目：「${itemName}」\n（此動作會直接從 Google Sheet 移除該列資料）`)) {
+      return;
+    }
+
+    btnElement.disabled = true;
+    btnElement.textContent = "刪除中...";
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "deleteRecord",
+        rowIndex: rowIndex
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") fetchAllData();
+      else throw new Error(data.message);
+    })
+    .catch(err => {
+      alert("❌ 刪除失敗：" + err.message);
+      btnElement.disabled = false;
+      btnElement.textContent = "🗑️ 取消";
+    });
+  }
+
+  // 開啟「修改記錄」彈出視窗
+  const editModal = document.getElementById('editModal');
+  const editIsAdvance = document.getElementById('editIsAdvance');
+  const editAdvanceDetails = document.getElementById('editAdvanceDetails');
+  const editIsReimbursed = document.getElementById('editIsReimbursed');
+  const editReimbursedDisplay = document.getElementById('editReimbursedDateDisplay');
+  const editReimbursedInput = document.getElementById('editReimbursedDateTime');
+
+  function openEditModal(rowIndex) {
+    const rec = allRecordsCache.find(r => r.rowIndex === rowIndex);
+    if (!rec) return;
+
+    document.getElementById('editRowIndex').value = rec.rowIndex;
+    document.getElementById('editInputDate').value = rec.inputDate;
+    
+    // 若舊資料的組別不在目前後台清單中，臨時補上選項避免空白
+    const editCat = document.getElementById('editCategory');
+    if (![...editCat.options].some(o => o.value === rec.category)) {
+      editCat.innerHTML += `<option value="${rec.category}">${rec.category}</option>`;
+    }
+    editCat.value = rec.category;
+
+    const editBud = document.getElementById('editBudget');
+    if (![...editBud.options].some(o => o.value === rec.budget)) {
+      editBud.innerHTML += `<option value="${rec.budget}">${rec.budget}</option>`;
+    }
+    editBud.value = rec.budget;
+
+    document.getElementById('editItem').value = rec.item;
+    document.getElementById('editCompany').value = rec.company;
+    document.getElementById('editAmount').value = rec.amount;
+    document.getElementById('editRemarks').value = rec.remarks;
+
+    editIsAdvance.checked = rec.isAdvance;
+    if (rec.isAdvance) {
+      editAdvanceDetails.classList.add('active');
+      editIsReimbursed.checked = rec.isReimbursed;
+      if (rec.isReimbursed) {
+        editReimbursedDisplay.style.display = 'block';
+        editReimbursedInput.value = cleanTimeText(rec.reimbursedDate) || getNowLocalDateTime();
+      } else {
+        editReimbursedDisplay.style.display = 'none';
+        editReimbursedInput.value = '';
+      }
+    } else {
+      editAdvanceDetails.classList.remove('active');
+      editIsReimbursed.checked = false;
+      editReimbursedDisplay.style.display = 'none';
+      editReimbursedInput.value = '';
+    }
+
+    editModal.classList.add('active');
+  }
+
+  function closeEditModal() {
+    editModal.classList.remove('active');
+  }
+
+  editIsAdvance.addEventListener('change', function() {
+    if (this.checked) {
+      editAdvanceDetails.classList.add('active');
+    } else {
+      editAdvanceDetails.classList.remove('active');
+      editIsReimbursed.checked = false;
+      editReimbursedDisplay.style.display = 'none';
+      editReimbursedInput.value = '';
+    }
+  });
+
+  editIsReimbursed.addEventListener('change', function() {
+    if (this.checked) {
+      editReimbursedInput.value = getNowLocalDateTime();
+      editReimbursedDisplay.style.display = 'block';
+    } else {
+      editReimbursedDisplay.style.display = 'none';
+      editReimbursedInput.value = '';
+    }
+  });
+
+  // 儲存修改後的記錄
+  document.getElementById('editForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const saveBtn = document.getElementById('saveEditBtn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = "儲存中...";
+
+    const payload = {
+      action: "updateRecord",
+      rowIndex: document.getElementById('editRowIndex').value,
+      inputDate: document.getElementById('editInputDate').value,
+      category: document.getElementById('editCategory').value,
+      budget: document.getElementById('editBudget').value,
+      item: document.getElementById('editItem').value.trim(),
+      company: document.getElementById('editCompany').value.trim(),
+      amount: document.getElementById('editAmount').value,
+      remarks: document.getElementById('editRemarks').value.trim(),
+      isAdvance: editIsAdvance.checked,
+      isReimbursed: editIsReimbursed.checked,
+      reimbursedDateTime: editReimbursedInput.value
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+        closeEditModal();
+        fetchAllData();
+      } else {
+        throw new Error(data.message);
+      }
+    })
+    .catch(err => {
+      alert("❌ 修改失敗：" + err.message);
+    })
+    .finally(() => {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "儲存修改";
+    });
+  });
 </script>
 
 </body>
