@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>開支與墊支管理系統</title>
+  <title>開支與預算管理系統</title>
   <style>
     :root {
       --primary-color: #2563eb;
@@ -26,11 +26,18 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-color);
       color: var(--text-main);
       margin: 0;
-      padding: 12px;
+      padding: 0;
+    }
+
+    body {
+      padding: 10px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -41,25 +48,26 @@
       background-color: var(--card-bg);
       width: 100%;
       max-width: 640px;
-      padding: 18px 16px;
+      padding: 16px 14px;
       border-radius: 16px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
     }
 
-    /* 頂部三頁籤切換 */
+    /* 頂部四頁籤切換（適配手機寬度） */
     .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 16px;
       background-color: #e5e7eb;
-      padding: 5px;
+      padding: 4px;
       border-radius: 12px;
     }
 
     .tab-btn {
-      flex: 1;
-      padding: 10px 6px;
-      font-size: 16px;
+      padding: 9px 2px;
+      font-size: 14px;
       font-weight: 700;
       border: none;
       border-radius: 8px;
@@ -67,6 +75,7 @@
       background-color: transparent;
       color: #4b5563;
       transition: all 0.2s;
+      text-align: center;
       white-space: nowrap;
     }
 
@@ -78,6 +87,7 @@
 
     .tab-content {
       display: none;
+      width: 100%;
     }
 
     .tab-content.active {
@@ -85,35 +95,52 @@
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      width: 100%;
     }
 
     label {
       display: block;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--text-label);
       margin-bottom: 6px;
     }
 
+    /* 徹底修正手機 Safari/Chrome 日期與輸入框超出容器寬度問題 */
     input[type="text"],
     input[type="number"],
     input[type="date"],
     select,
     textarea {
+      display: block;
       width: 100%;
-      padding: 12px 14px;
-      font-size: 17px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      font-size: 16px;
+      line-height: 1.4;
       border: 2px solid var(--border-color);
       border-radius: 10px;
       background-color: #fff;
       color: var(--text-main);
       transition: border-color 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      padding-right: 36px;
     }
 
     input[type="date"] {
       background-color: #f8fafc;
       font-weight: 600;
+      min-height: 46px;
     }
 
     input:focus,
@@ -126,7 +153,7 @@
 
     textarea {
       resize: vertical;
-      min-height: 68px;
+      min-height: 64px;
     }
 
     /* 墊支區塊樣式 */
@@ -134,8 +161,9 @@
       background-color: #f8fafc;
       border: 2px solid #e2e8f0;
       border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 20px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      width: 100%;
     }
 
     .checkbox-wrapper {
@@ -148,13 +176,14 @@
     .checkbox-wrapper input[type="checkbox"] {
       width: 22px;
       height: 22px;
-      margin-right: 10px;
+      margin: 0 10px 0 0;
       accent-color: var(--primary-color);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .checkbox-wrapper span {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
     }
 
@@ -189,21 +218,21 @@
       color: #1e3a8a !important;
       font-weight: 700;
       border-color: #93c5fd !important;
-      padding: 8px 12px !important;
-      font-size: 16px !important;
+      padding: 8px 10px !important;
+      font-size: 15px !important;
     }
 
     button.primary-btn {
       width: 100%;
-      padding: 15px;
-      font-size: 19px;
+      padding: 14px;
+      font-size: 18px;
       font-weight: 700;
       color: #ffffff;
       background-color: var(--primary-color);
       border: none;
       border-radius: 12px;
       cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
+      transition: background-color 0.2s;
     }
 
     button.primary-btn:hover {
@@ -219,7 +248,7 @@
       margin-top: 14px;
       padding: 12px;
       border-radius: 10px;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
       text-align: center;
       display: none;
@@ -240,14 +269,13 @@
       display: flex;
       gap: 8px;
       margin-bottom: 10px;
-      flex-wrap: wrap;
+      width: 100%;
     }
 
     .filter-bar select {
       flex: 1;
-      min-width: 140px;
-      padding: 9px 12px;
-      font-size: 16px;
+      padding: 9px 28px 9px 10px;
+      font-size: 15px;
       font-weight: 600;
     }
 
@@ -255,37 +283,44 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       background-color: #eff6ff;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
       margin-bottom: 12px;
       border: 1.5px solid #bfdbfe;
     }
 
     .summary-text {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       color: #1e3a8a;
     }
 
+    .btn-group-inline {
+      display: flex;
+      gap: 6px;
+    }
+
     .refresh-btn {
-      padding: 6px 12px;
-      font-size: 15px;
-      font-weight: 600;
+      padding: 6px 10px;
+      font-size: 14px;
+      font-weight: 700;
       background-color: #ffffff;
       color: var(--primary-color);
       border: 1.5px solid var(--primary-color);
       border-radius: 8px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    /* 精簡型電子卡片設計（可同螢幕顯示更多項目） */
+    /* 精簡型電子卡片設計 */
     .compact-card {
       border: 1.5px solid #e5e7eb;
       border-left: 5px solid #94a3b8;
       border-radius: 10px;
       padding: 10px 12px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
       background-color: #fff;
     }
 
@@ -308,14 +343,14 @@
     }
 
     .card-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-main);
       word-break: break-word;
     }
 
     .card-amount {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: #1f2937;
       white-space: nowrap;
@@ -330,7 +365,7 @@
     }
 
     .card-meta {
-      font-size: 14px;
+      font-size: 13.5px;
       color: #4b5563;
       line-height: 1.4;
       margin-bottom: 6px;
@@ -348,9 +383,9 @@
 
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 5px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
     }
 
@@ -371,13 +406,13 @@
 
     .card-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       margin-left: auto;
     }
 
     .btn-sm {
-      padding: 5px 10px;
-      font-size: 14px;
+      padding: 5px 9px;
+      font-size: 13.5px;
       font-weight: 700;
       border-radius: 6px;
       border: none;
@@ -404,14 +439,116 @@
       cursor: not-allowed;
     }
 
+    /* 預算總表樣式 */
+    .budget-overview-card {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .overview-item-label {
+      font-size: 12.5px;
+      opacity: 0.85;
+      margin-bottom: 4px;
+    }
+
+    .overview-item-val {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .budget-row-card {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background-color: #ffffff;
+    }
+
+    .budget-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .budget-cat-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .budget-remain {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .remain-ok { color: #059669; }
+    .remain-warn { color: #d97706; }
+    .remain-over { color: #dc2626; }
+
+    .budget-numbers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      color: #4b5563;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #10b981;
+      border-radius: 99px;
+      transition: width 0.3s;
+    }
+
+    .progress-fill.warn { background-color: #f59e0b; }
+    .progress-fill.over { background-color: #dc2626; }
+
+    .budget-edit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .budget-edit-row label {
+      margin: 0;
+      flex: 1;
+      font-size: 16px;
+    }
+
+    .budget-edit-row input {
+      width: 140px;
+      padding: 8px 10px;
+      text-align: right;
+      font-weight: 700;
+    }
+
     .loading-text {
       text-align: center;
-      font-size: 16px;
+      font-size: 15px;
       color: #6b7280;
       padding: 24px 0;
     }
 
-    /* 修改記錄彈出視窗 (Modal) */
+    /* 修改記錄與預算設定彈出視窗 (Modal) */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -433,8 +570,8 @@
       width: 100%;
       max-width: 520px;
       border-radius: 16px;
-      padding: 20px 18px;
-      max-height: 92vh;
+      padding: 18px 16px;
+      max-height: 90vh;
       overflow-y: auto;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     }
@@ -443,14 +580,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1.5px solid #e5e7eb;
     }
 
     .modal-header h2 {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
     }
 
     .close-modal {
@@ -470,8 +607,8 @@
 
     .btn-cancel {
       flex: 1;
-      padding: 13px;
-      font-size: 17px;
+      padding: 12px;
+      font-size: 16px;
       font-weight: 700;
       background-color: #e5e7eb;
       color: #374151;
@@ -482,8 +619,8 @@
 
     .btn-save {
       flex: 2;
-      padding: 13px;
-      font-size: 17px;
+      padding: 12px;
+      font-size: 16px;
       font-weight: 700;
       background-color: var(--primary-color);
       color: #ffffff;
@@ -496,11 +633,12 @@
 <body>
 
 <div class="container">
-  <!-- 頂部功能三頁籤 -->
+  <!-- 頂部功能四頁籤 -->
   <div class="tabs">
-    <button type="button" class="tab-btn active" onclick="switchTab('entry')">📝 新增開支</button>
-    <button type="button" class="tab-btn" onclick="switchTab('advance')">⏳ 墊支管理</button>
-    <button type="button" class="tab-btn" onclick="switchTab('all')">📊 全部記錄</button>
+    <button type="button" class="tab-btn active" onclick="switchTab('entry')">📝 新增</button>
+    <button type="button" class="tab-btn" onclick="switchTab('advance')">⏳ 墊支</button>
+    <button type="button" class="tab-btn" onclick="switchTab('all')">📊 記錄</button>
+    <button type="button" class="tab-btn" onclick="switchTab('budget')">💰 預算總表</button>
   </div>
 
   <!-- 分頁 1：新增開支表單 -->
@@ -573,14 +711,14 @@
   <div id="tab-advance" class="tab-content">
     <div class="summary-bar">
       <div class="summary-text" id="unpaidSummary">未取回總額：$0.00</div>
-      <button type="button" class="refresh-btn" onclick="fetchAllData()">🔄 重新整理</button>
+      <button type="button" class="refresh-btn" onclick="fetchAllData()">🔄 更新</button>
     </div>
     <div id="advanceListContainer">
       <div class="loading-text">⏳ 載入中...</div>
     </div>
   </div>
 
-  <!-- 分頁 3：全部資料記錄（含支付組別篩選） -->
+  <!-- 分頁 3：全部資料記錄 -->
   <div id="tab-all" class="tab-content">
     <div class="filter-bar">
       <select id="filterCategory" onchange="renderAllRecords()">
@@ -588,21 +726,51 @@
       </select>
       <select id="filterType" onchange="renderAllRecords()">
         <option value="ALL">📋 全部類型</option>
-        <option value="ADVANCE">💰 僅看墊支項目</option>
-        <option value="NORMAL">🧾 僅看非墊支項目</option>
+        <option value="ADVANCE">💰 僅看墊支</option>
+        <option value="NORMAL">🧾 僅看一般開支</option>
       </select>
     </div>
     <div class="summary-bar">
       <div class="summary-text" id="allSummary">篩選總額：$0.00 (0 筆)</div>
-      <button type="button" class="refresh-btn" onclick="fetchAllData()">🔄 重新整理</button>
+      <button type="button" class="refresh-btn" onclick="fetchAllData()">🔄 更新</button>
     </div>
     <div id="allListContainer">
       <div class="loading-text">⏳ 載入中...</div>
     </div>
   </div>
+
+  <!-- 分頁 4：各組別預算與開支總表 -->
+  <div id="tab-budget" class="tab-content">
+    <div class="summary-bar">
+      <div class="summary-text">📊 各組別預算及可用結餘</div>
+      <div class="btn-group-inline">
+        <button type="button" class="refresh-btn" onclick="openBudgetModal()">✏️ 設定預算</button>
+        <button type="button" class="refresh-btn" onclick="fetchAllData()">🔄 更新</button>
+      </div>
+    </div>
+
+    <div class="budget-overview-card">
+      <div>
+        <div class="overview-item-label">總預算金額</div>
+        <div class="overview-item-val" id="totalBudgetAll">$0</div>
+      </div>
+      <div>
+        <div class="overview-item-label">總已用開支</div>
+        <div class="overview-item-val" id="totalSpentAll">$0</div>
+      </div>
+      <div>
+        <div class="overview-item-label">總可用餘額</div>
+        <div class="overview-item-val" id="totalRemainAll">$0</div>
+      </div>
+    </div>
+
+    <div id="budgetSummaryContainer">
+      <div class="loading-text">⏳ 載入預算統計中...</div>
+    </div>
+  </div>
 </div>
 
-<!-- 修改記錄彈出視窗 -->
+<!-- 彈出視窗 A：修改開支記錄 -->
 <div id="editModal" class="modal-overlay">
   <div class="modal-box">
     <div class="modal-header">
@@ -674,12 +842,30 @@
   </div>
 </div>
 
+<!-- 彈出視窗 B：設定各組別預算上限 -->
+<div id="budgetModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>💰 設定各組別預算上限 ($)</h2>
+      <button type="button" class="close-modal" onclick="closeBudgetModal()">&times;</button>
+    </div>
+    <form id="budgetConfigForm">
+      <div id="budgetInputsList"></div>
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="closeBudgetModal()">取消</button>
+        <button type="submit" id="saveBudgetBtn" class="btn-save">儲存預算設定</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzcO8cKjJASErpZ6yY7jR3Oc3XRuH6H2z9Z3-mnHNoau0OSQFIV5KqFVuMsBUFrtZja3A/exec";
 
   let allRecordsCache = [];
   let configCategories = ["D&T", "SCR", "SM", "科學園", "工程部", "LE科", "Office", "小學訪校", "海陸空", "其外活動(OC)", "Others"];
   let configBudgets = ["Application", "Additional", "F&E", "Sch & Class", "SMI Fee", "Air-Cond. Grant", "D&T Subject. Grant", "Others", "OC", "002"];
+  let categoryBudgetsMap = {};
 
   const inputDateField = document.getElementById('inputDate');
   const isAdvanceCheckbox = document.getElementById('isAdvance');
@@ -733,7 +919,7 @@
   }
   initDefaultDate();
 
-  // 動態填入「支付組別」與「支出預算」下拉選單（包含新增表單、修改視窗、篩選器）
+  // 動態填入「支付組別」與「支出預算」下拉選單
   function populateDropdowns() {
     const catSelect = document.getElementById('category');
     const editCatSelect = document.getElementById('editCategory');
@@ -765,30 +951,27 @@
     });
   }
 
-  // 頁面載入時先渲染預設選單，再向 Google Sheet 同步後台最新清單
   populateDropdowns();
   window.addEventListener('DOMContentLoaded', () => {
     fetchAllData();
   });
 
-  // 切換頂部頁籤
+  // 切換頂部四頁籤
   function switchTab(tabName) {
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-    if (tabName === 'entry') {
-      document.querySelectorAll('.tab-btn')[0].classList.add('active');
-      document.getElementById('tab-entry').classList.add('active');
-    } else if (tabName === 'advance') {
-      document.querySelectorAll('.tab-btn')[1].classList.add('active');
-      document.getElementById('tab-advance').classList.add('active');
+    const tabMap = { 'entry': 0, 'advance': 1, 'all': 2, 'budget': 3 };
+    document.querySelectorAll('.tab-btn')[tabMap[tabName]].classList.add('active');
+    document.getElementById(`tab-${tabName}`).classList.add('active');
+
+    if (tabName !== 'entry') {
       if (allRecordsCache.length === 0) fetchAllData();
-      else renderAdvanceList();
-    } else {
-      document.querySelectorAll('.tab-btn')[2].classList.add('active');
-      document.getElementById('tab-all').classList.add('active');
-      if (allRecordsCache.length === 0) fetchAllData();
-      else renderAllRecords();
+      else {
+        if (tabName === 'advance') renderAdvanceList();
+        if (tabName === 'all') renderAllRecords();
+        if (tabName === 'budget') renderBudgetSummary();
+      }
     }
   }
 
@@ -853,7 +1036,7 @@
         advanceDetails.classList.remove('active');
         reimbursedDateDisplay.style.display = 'none';
         reimbursedDateTimeInput.value = '';
-        fetchAllData(); // 背景同步最新資料
+        fetchAllData();
       } else {
         throw new Error(data.message || "寫入失敗");
       }
@@ -873,13 +1056,13 @@
   function fetchAllData() {
     document.getElementById('advanceListContainer').innerHTML = '<div class="loading-text">⏳ 正在同步 Google Sheet 資料...</div>';
     document.getElementById('allListContainer').innerHTML = '<div class="loading-text">⏳ 正在同步 Google Sheet 資料...</div>';
+    document.getElementById('budgetSummaryContainer').innerHTML = '<div class="loading-text">⏳ 正在計算各組別預算結餘...</div>';
 
     fetch(SCRIPT_URL)
       .then(res => res.json())
       .then(data => {
         if (data.status !== "success") throw new Error(data.message);
 
-        // 更新後台選項清單
         if (data.config) {
           if (data.config.categories && data.config.categories.length > 0) {
             configCategories = data.config.categories;
@@ -887,19 +1070,152 @@
           if (data.config.budgets && data.config.budgets.length > 0) {
             configBudgets = data.config.budgets;
           }
+          categoryBudgetsMap = data.config.categoryBudgets || {};
           populateDropdowns();
         }
 
         allRecordsCache = data.records || [];
         renderAdvanceList();
         renderAllRecords();
+        renderBudgetSummary();
       })
       .catch(err => {
         const errHtml = `<div class="loading-text" style="color:#dc2626;">❌ 讀取失敗：${err.message}</div>`;
         document.getElementById('advanceListContainer').innerHTML = errHtml;
         document.getElementById('allListContainer').innerHTML = errHtml;
+        document.getElementById('budgetSummaryContainer').innerHTML = errHtml;
       });
   }
+
+  // 渲染「分頁 4：各組別預算總表」
+  function renderBudgetSummary() {
+    const container = document.getElementById('budgetSummaryContainer');
+    
+    // 計算每個支付組別的累積總開支
+    const spentByCategory = {};
+    configCategories.forEach(cat => { spentByCategory[cat] = 0; });
+
+    allRecordsCache.forEach(rec => {
+      const cat = rec.category || "Others";
+      if (spentByCategory[cat] === undefined) {
+        spentByCategory[cat] = 0;
+      }
+      spentByCategory[cat] += Number(rec.amount || 0);
+    });
+
+    // 合併所有出現在設定或記錄中的組別
+    const allCats = Array.from(new Set([...configCategories, ...Object.keys(spentByCategory)]));
+
+    let totalBudgetAll = 0;
+    let totalSpentAll = 0;
+    let html = '';
+
+    allCats.forEach(cat => {
+      const budgetLimit = Number(categoryBudgetsMap[cat] || 0);
+      const spent = Number(spentByCategory[cat] || 0);
+      const remain = budgetLimit - spent;
+
+      totalBudgetAll += budgetLimit;
+      totalSpentAll += spent;
+
+      let pct = budgetLimit > 0 ? Math.min(100, Math.round((spent / budgetLimit) * 100)) : (spent > 0 ? 100 : 0);
+      let fillClass = '';
+      let remainClass = 'remain-ok';
+
+      if (budgetLimit > 0 && remain < 0) {
+        fillClass = 'over';
+        remainClass = 'remain-over';
+      } else if (budgetLimit > 0 && pct >= 80) {
+        fillClass = 'warn';
+        remainClass = 'remain-warn';
+      }
+
+      const remainText = remain < 0 
+        ? `超支 $${Math.abs(remain).toFixed(2)}` 
+        : `可用 $${remain.toFixed(2)}`;
+
+      html += `
+        <div class="budget-row-card">
+          <div class="budget-row-header">
+            <div class="budget-cat-name">🏷️ ${cat}</div>
+            <div class="budget-remain ${remainClass}">${remainText}</div>
+          </div>
+          <div class="budget-numbers">
+            <span>預算總額：$${budgetLimit.toFixed(2)}</span>
+            <span>總開支：$${spent.toFixed(2)} (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${fillClass}" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    });
+
+    const totalRemainAll = totalBudgetAll - totalSpentAll;
+    document.getElementById('totalBudgetAll').textContent = `$${totalBudgetAll.toFixed(0)}`;
+    document.getElementById('totalSpentAll').textContent = `$${totalSpentAll.toFixed(0)}`;
+    document.getElementById('totalRemainAll').textContent = `$${totalRemainAll.toFixed(0)}`;
+    container.innerHTML = html;
+  }
+
+  // 開啟「設定各組別預算上限」彈出視窗
+  const budgetModal = document.getElementById('budgetModal');
+  function openBudgetModal() {
+    const listDiv = document.getElementById('budgetInputsList');
+    let html = '';
+    configCategories.forEach(cat => {
+      const currentVal = Number(categoryBudgetsMap[cat] || 0);
+      html += `
+        <div class="budget-edit-row">
+          <label for="bud_input_${cat}">${cat}</label>
+          <input type="number" id="bud_input_${cat}" data-cat="${cat}" step="0.01" min="0" inputmode="decimal" value="${currentVal}">
+        </div>
+      `;
+    });
+    listDiv.innerHTML = html;
+    budgetModal.classList.add('active');
+  }
+
+  function closeBudgetModal() {
+    budgetModal.classList.remove('active');
+  }
+
+  document.getElementById('budgetConfigForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const saveBtn = document.getElementById('saveBudgetBtn');
+    saveBtn.disabled = true;
+    saveBtn.textContent = "儲存中...";
+
+    const updatedBudgets = {};
+    document.querySelectorAll('#budgetInputsList input').forEach(inp => {
+      updatedBudgets[inp.dataset.cat] = Number(inp.value || 0);
+    });
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "updateCategoryBudgets",
+        categoryBudgets: updatedBudgets
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+        closeBudgetModal();
+        fetchAllData();
+      } else {
+        throw new Error(data.message);
+      }
+    })
+    .catch(err => {
+      alert("❌ 儲存預算失敗：" + err.message);
+    })
+    .finally(() => {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "儲存預算設定";
+    });
+  });
 
   // 產生精簡版電子卡片 HTML
   function buildCardHTML(rec, showReimburseBtn) {
@@ -954,7 +1270,6 @@
       return;
     }
 
-    // 未取回排前面，已取回排後面
     advances.sort((a, b) => Number(a.isReimbursed) - Number(b.isReimbursed));
 
     let unpaidTotal = 0;
@@ -968,7 +1283,7 @@
     container.innerHTML = html;
   }
 
-  // 渲染「分頁 3：全部記錄（含支付組別篩選）」
+  // 渲染「分頁 3：全部記錄」
   function renderAllRecords() {
     const container = document.getElementById('allListContainer');
     const selectedCat = document.getElementById('filterCategory').value;
@@ -1072,7 +1387,6 @@
     document.getElementById('editRowIndex').value = rec.rowIndex;
     document.getElementById('editInputDate').value = rec.inputDate;
     
-    // 若舊資料的組別不在目前後台清單中，臨時補上選項避免空白
     const editCat = document.getElementById('editCategory');
     if (![...editCat.options].some(o => o.value === rec.category)) {
       editCat.innerHTML += `<option value="${rec.category}">${rec.category}</option>`;
