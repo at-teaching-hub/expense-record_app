@@ -3,41 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>開支與預算管理系統</title>
+  <title>開支與預算手帳系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary-color: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg-color: #f3f4f6;
-      --card-bg: #ffffff;
-      --text-main: #1f2937;
-      --text-label: #374151;
-      --border-color: #d1d5db;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
-      --warn-bg: #fef3c7;
-      --warn-text: #92400e;
-      --warn-border: #f59e0b;
-      --danger-color: #dc2626;
+      /* 溫潤紙本手帳風設計系統 (Warm Editorial Ledger) */
+      --bg-paper: #FAF8F5;
+      --surface-card: #FFFFFF;
+      --surface-inset: #F4F0E8;
+      --surface-warm-tint: #FDFBF7;
+      
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+      
+      --border-hairline: #E7E2D8;
+      --border-strong: #D6CFC2;
+      
+      /* 語意強調色 */
+      --accent-terracotta: #C2410C;
+      --accent-terracotta-hover: #9A3412;
+      --accent-terracotta-soft: #FFF7ED;
+      --accent-terracotta-border: #FDBA74;
+      
+      --accent-forest: #15803D;
+      --accent-forest-soft: #F0FDF4;
+      --accent-forest-border: #86EFAC;
+      
+      --accent-amber: #B45309;
+      --accent-amber-soft: #FFFBEB;
+      
+      --accent-crimson: #B91C1C;
+      --accent-crimson-soft: #FEF2F2;
+
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      
+      --radius-outer: 18px;
+      --radius-inner: 11px;
+      --shadow-paper: 0 6px 24px -4px rgba(28, 25, 23, 0.06), 0 2px 6px -1px rgba(28, 25, 23, 0.04);
     }
 
     * {
       box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+      font-family: var(--font-sans);
     }
 
     html, body {
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      background-color: var(--bg-color);
-      color: var(--text-main);
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
 
     body {
-      padding: 10px;
+      padding: 12px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -45,44 +71,47 @@
     }
 
     .container {
-      background-color: var(--card-bg);
+      background-color: var(--surface-card);
       width: 100%;
       max-width: 640px;
-      padding: 16px 14px;
-      border-radius: 16px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      padding: 18px 16px;
+      border-radius: var(--radius-outer);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-paper);
       overflow: hidden;
     }
 
-    /* 頂部四頁籤切換（適配手機寬度） */
+    /* 手帳頁籤導覽列 */
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 4px;
-      margin-bottom: 16px;
-      background-color: #e5e7eb;
-      padding: 4px;
-      border-radius: 12px;
+      margin-bottom: 18px;
+      background-color: var(--surface-inset);
+      padding: 5px;
+      border-radius: 13px;
+      border: 1px solid var(--border-hairline);
     }
 
     .tab-btn {
-      padding: 9px 2px;
-      font-size: 14px;
+      padding: 10px 2px;
+      font-size: 14.5px;
       font-weight: 700;
       border: none;
-      border-radius: 8px;
+      border-radius: 9px;
       cursor: pointer;
       background-color: transparent;
-      color: #4b5563;
-      transition: all 0.2s;
+      color: var(--ink-secondary);
+      transition: all 0.2s ease-out;
       text-align: center;
       white-space: nowrap;
+      min-height: 40px;
     }
 
     .tab-btn.active {
-      background-color: #ffffff;
-      color: var(--primary-color);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      background-color: var(--surface-card);
+      color: var(--accent-terracotta);
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.08);
     }
 
     .tab-content {
@@ -92,22 +121,29 @@
 
     .tab-content.active {
       display: block;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0.6; transform: translateY(2px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 15px;
       width: 100%;
     }
 
     label {
       display: block;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
-      color: var(--text-label);
+      color: var(--ink-primary);
       margin-bottom: 6px;
+      letter-spacing: 0.01em;
     }
 
-    /* 徹底修正手機 Safari/Chrome 日期與輸入框超出容器寬度問題 */
+    /* 嚴格防手機超出邊框設定 */
     input[type="text"],
     input[type="number"],
     input[type="date"],
@@ -117,20 +153,20 @@
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      padding: 11px 12px;
+      padding: 11px 13px;
       font-size: 16px;
-      line-height: 1.4;
-      border: 2px solid var(--border-color);
-      border-radius: 10px;
-      background-color: #fff;
-      color: var(--text-main);
-      transition: border-color 0.2s;
+      line-height: 1.45;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-inner);
+      background-color: var(--surface-warm-tint);
+      color: var(--ink-primary);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
       -webkit-appearance: none;
       appearance: none;
     }
 
     select {
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357534E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
       background-repeat: no-repeat;
       background-position: right 12px center;
       background-size: 16px;
@@ -138,30 +174,35 @@
     }
 
     input[type="date"] {
-      background-color: #f8fafc;
       font-weight: 600;
       min-height: 46px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="number"] {
+      font-variant-numeric: tabular-nums;
     }
 
     input:focus,
     select:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--primary-color);
-      background-color: #fff;
+      border-color: var(--accent-terracotta);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
     }
 
     textarea {
       resize: vertical;
-      min-height: 64px;
+      min-height: 66px;
     }
 
-    /* 墊支區塊樣式 */
+    /* 墊支區塊：紙本便利貼質感 */
     .advance-box {
-      background-color: #f8fafc;
-      border: 2px solid #e2e8f0;
+      background-color: var(--surface-warm-tint);
+      border: 1.5px dashed var(--border-strong);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 18px;
       width: 100%;
     }
@@ -171,27 +212,29 @@
       align-items: center;
       cursor: pointer;
       user-select: none;
+      min-height: 32px;
     }
 
     .checkbox-wrapper input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       margin: 0 10px 0 0;
-      accent-color: var(--primary-color);
+      accent-color: var(--accent-terracotta);
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .checkbox-wrapper span {
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 600;
+      color: var(--ink-primary);
     }
 
     .advance-details {
       display: none;
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px dashed #cbd5e1;
+      border-top: 1px solid var(--border-hairline);
     }
 
     .advance-details.active {
@@ -201,46 +244,55 @@
     .reimbursed-box {
       margin-top: 10px;
       padding: 10px 12px;
-      background-color: #eff6ff;
-      border: 1.5px solid #bfdbfe;
-      border-radius: 8px;
+      background-color: var(--accent-forest-soft);
+      border: 1px solid var(--accent-forest-border);
+      border-radius: 9px;
     }
 
     .reimbursed-label {
-      font-size: 14px;
-      color: #1e40af;
+      font-size: 13.5px;
+      color: var(--accent-forest);
       font-weight: 600;
       margin-bottom: 4px;
     }
 
     .reimbursed-input {
-      background-color: #ffffff !important;
-      color: #1e3a8a !important;
+      background-color: #FFFFFF !important;
+      color: var(--accent-forest) !important;
       font-weight: 700;
-      border-color: #93c5fd !important;
+      border-color: var(--accent-forest-border) !important;
       padding: 8px 10px !important;
       font-size: 15px !important;
+      font-variant-numeric: tabular-nums;
     }
 
+    /* 主行動按鈕：陶土橘印章質感 */
     button.primary-btn {
       width: 100%;
       padding: 14px;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
-      color: #ffffff;
-      background-color: var(--primary-color);
+      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      background-color: var(--accent-terracotta);
       border: none;
       border-radius: 12px;
       cursor: pointer;
-      transition: background-color 0.2s;
+      box-shadow: 0 3px 10px rgba(194, 65, 12, 0.22);
+      transition: background-color 0.18s ease, transform 0.1s ease;
     }
 
     button.primary-btn:hover {
-      background-color: var(--primary-hover);
+      background-color: var(--accent-terracotta-hover);
+    }
+
+    button.primary-btn:active {
+      transform: scale(0.99);
     }
 
     button.primary-btn:disabled {
-      background-color: #9ca3af;
+      background-color: #A8A29E;
+      box-shadow: none;
       cursor: not-allowed;
     }
 
@@ -248,20 +300,22 @@
       margin-top: 14px;
       padding: 12px;
       border-radius: 10px;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       text-align: center;
       display: none;
     }
 
     .status-success {
-      background-color: var(--success-bg);
-      color: var(--success-text);
+      background-color: var(--accent-forest-soft);
+      color: var(--accent-forest);
+      border: 1px solid var(--accent-forest-border);
     }
 
     .status-error {
-      background-color: #fee2e2;
-      color: #991b1b;
+      background-color: var(--accent-crimson-soft);
+      color: var(--accent-crimson);
+      border: 1px solid #FECACA;
     }
 
     /* 篩選與統計工具列 */
@@ -275,7 +329,7 @@
     .filter-bar select {
       flex: 1;
       padding: 9px 28px 9px 10px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
     }
 
@@ -284,17 +338,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      background-color: #eff6ff;
-      padding: 10px 12px;
-      border-radius: 10px;
+      background-color: var(--surface-inset);
+      padding: 10px 13px;
+      border-radius: 11px;
       margin-bottom: 12px;
-      border: 1.5px solid #bfdbfe;
+      border: 1px solid var(--border-hairline);
     }
 
     .summary-text {
       font-size: 15px;
       font-weight: 700;
-      color: #1e3a8a;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
     }
 
     .btn-group-inline {
@@ -304,34 +359,42 @@
 
     .refresh-btn {
       padding: 6px 10px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      background-color: #ffffff;
-      color: var(--primary-color);
-      border: 1.5px solid var(--primary-color);
+      background-color: var(--surface-card);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    /* 精簡型電子卡片設計 */
+    .refresh-btn:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+    }
+
+    /* 精簡型手帳單據卡片 */
     .compact-card {
-      border: 1.5px solid #e5e7eb;
-      border-left: 5px solid #94a3b8;
-      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid #A8A29E;
+      border-radius: 11px;
       padding: 10px 12px;
-      margin-bottom: 8px;
-      background-color: #fff;
+      margin-bottom: 9px;
+      background-color: var(--surface-card);
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.03);
     }
 
     .compact-card.unpaid {
-      border-left-color: var(--warn-border);
-      background-color: #fffbeb;
+      border-left-color: var(--accent-terracotta);
+      background-color: var(--accent-terracotta-soft);
+      border-color: #FED7AA;
     }
 
     .compact-card.paid {
-      border-left-color: #10b981;
-      background-color: #f9fafb;
+      border-left-color: var(--accent-forest);
+      background-color: var(--surface-warm-tint);
     }
 
     .card-row-top {
@@ -345,30 +408,33 @@
     .card-title {
       font-size: 16px;
       font-weight: 700;
-      color: var(--text-main);
+      color: var(--ink-primary);
       word-break: break-word;
     }
 
     .card-amount {
-      font-size: 16px;
-      font-weight: 800;
-      color: #1f2937;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .compact-card.unpaid .card-amount {
-      color: #dc2626;
+      color: var(--accent-terracotta);
     }
 
     .compact-card.paid .card-amount {
-      color: #059669;
+      color: var(--accent-forest);
     }
 
     .card-meta {
       font-size: 13.5px;
-      color: #4b5563;
-      line-height: 1.4;
-      margin-bottom: 6px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
     }
 
     .card-footer {
@@ -377,31 +443,32 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #e5e7eb;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-hairline);
     }
 
     .badge {
       display: inline-block;
-      padding: 2px 7px;
-      border-radius: 5px;
+      padding: 2px 8px;
+      border-radius: 6px;
       font-size: 12.5px;
       font-weight: 700;
     }
 
     .badge-normal {
-      background-color: #e2e8f0;
-      color: #334155;
+      background-color: var(--surface-inset);
+      color: var(--ink-secondary);
     }
 
     .badge-unpaid {
-      background-color: var(--warn-bg);
-      color: var(--warn-text);
+      background-color: #FFEDD5;
+      color: #9A3412;
     }
 
     .badge-paid {
-      background-color: var(--success-bg);
-      color: var(--success-text);
+      background-color: var(--accent-forest-soft);
+      color: var(--accent-forest);
+      border: 1px solid var(--accent-forest-border);
     }
 
     .card-actions {
@@ -412,26 +479,32 @@
 
     .btn-sm {
       padding: 5px 9px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      border-radius: 6px;
+      border-radius: 7px;
       border: none;
       cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-sm:hover {
+      opacity: 0.88;
     }
 
     .btn-reimburse {
-      background-color: #10b981;
-      color: white;
+      background-color: var(--accent-forest);
+      color: #FFFFFF;
     }
 
     .btn-edit {
-      background-color: #e0e7ff;
-      color: #1d4ed8;
+      background-color: var(--surface-inset);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
     }
 
     .btn-delete {
-      background-color: #fee2e2;
-      color: #dc2626;
+      background-color: var(--accent-crimson-soft);
+      color: var(--accent-crimson);
     }
 
     .btn-sm:disabled {
@@ -439,36 +512,40 @@
       cursor: not-allowed;
     }
 
-    /* 預算總表樣式 */
+    /* 預算總表：手帳封面級總覽卡 */
     .budget-overview-card {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: #ffffff;
-      border-radius: 12px;
-      padding: 14px;
+      background: linear-gradient(145deg, #292524, #1C1917);
+      color: #FAF8F5;
+      border-radius: 13px;
+      padding: 15px 12px;
       margin-bottom: 12px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       text-align: center;
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.15);
     }
 
     .overview-item-label {
       font-size: 12.5px;
-      opacity: 0.85;
+      color: #D6D3D1;
       margin-bottom: 4px;
     }
 
     .overview-item-val {
-      font-size: 16px;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
     }
 
     .budget-row-card {
-      border: 1.5px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      background-color: #ffffff;
+      border: 1px solid var(--border-hairline);
+      border-radius: 11px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      background-color: var(--surface-card);
     }
 
     .budget-row-header {
@@ -481,57 +558,60 @@
     .budget-cat-name {
       font-size: 16px;
       font-weight: 700;
-      color: #111827;
+      color: var(--ink-primary);
     }
 
     .budget-remain {
-      font-size: 15px;
-      font-weight: 800;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
-    .remain-ok { color: #059669; }
-    .remain-warn { color: #d97706; }
-    .remain-over { color: #dc2626; }
+    .remain-ok { color: var(--accent-forest); }
+    .remain-warn { color: var(--accent-amber); }
+    .remain-over { color: var(--accent-crimson); }
 
     .budget-numbers {
       display: flex;
       justify-content: space-between;
       font-size: 13.5px;
-      color: #4b5563;
-      margin-bottom: 6px;
+      color: var(--ink-secondary);
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
     }
 
     .progress-track {
       width: 100%;
-      height: 8px;
-      background-color: #e5e7eb;
+      height: 7px;
+      background-color: var(--surface-inset);
       border-radius: 99px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background-color: #10b981;
+      background-color: var(--accent-forest);
       border-radius: 99px;
-      transition: width 0.3s;
+      transition: width 0.3s ease-out;
     }
 
-    .progress-fill.warn { background-color: #f59e0b; }
-    .progress-fill.over { background-color: #dc2626; }
+    .progress-fill.warn { background-color: #D97706; }
+    .progress-fill.over { background-color: var(--accent-crimson); }
 
     .budget-edit-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 8px 0;
-      border-bottom: 1px solid #f3f4f6;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .budget-edit-row label {
       margin: 0;
       flex: 1;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     .budget-edit-row input {
@@ -544,16 +624,17 @@
     .loading-text {
       text-align: center;
       font-size: 15px;
-      color: #6b7280;
-      padding: 24px 0;
+      color: var(--ink-muted);
+      padding: 26px 0;
     }
 
-    /* 修改記錄與預算設定彈出視窗 (Modal) */
+    /* 彈出視窗 (Modal) */
     .modal-overlay {
       display: none;
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background-color: rgba(0, 0, 0, 0.55);
+      background-color: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(2px);
       z-index: 1000;
       justify-content: center;
       align-items: center;
@@ -566,14 +647,15 @@
     }
 
     .modal-box {
-      background-color: #ffffff;
+      background-color: var(--surface-card);
       width: 100%;
       max-width: 520px;
-      border-radius: 16px;
+      border-radius: var(--radius-outer);
+      border: 1px solid var(--border-hairline);
       padding: 18px 16px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      box-shadow: 0 16px 36px rgba(28, 25, 23, 0.24);
     }
 
     .modal-header {
@@ -582,12 +664,14 @@
       align-items: center;
       margin-bottom: 14px;
       padding-bottom: 10px;
-      border-bottom: 1.5px solid #e5e7eb;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .modal-header h2 {
+      font-family: var(--font-serif);
       margin: 0;
       font-size: 19px;
+      color: var(--ink-primary);
     }
 
     .close-modal {
@@ -596,7 +680,7 @@
       font-size: 26px;
       line-height: 1;
       cursor: pointer;
-      color: #6b7280;
+      color: var(--ink-muted);
     }
 
     .modal-btns {
@@ -610,9 +694,9 @@
       padding: 12px;
       font-size: 16px;
       font-weight: 700;
-      background-color: #e5e7eb;
-      color: #374151;
-      border: none;
+      background-color: var(--surface-inset);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-strong);
       border-radius: 10px;
       cursor: pointer;
     }
@@ -622,8 +706,8 @@
       padding: 12px;
       font-size: 16px;
       font-weight: 700;
-      background-color: var(--primary-color);
-      color: #ffffff;
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
       border: none;
       border-radius: 10px;
       cursor: pointer;
@@ -702,7 +786,7 @@
         </div>
       </div>
 
-      <button type="submit" id="submitBtn" class="primary-btn">送出並記錄</button>
+      <button type="submit" id="submitBtn" class="primary-btn">送出並寫入手帳</button>
       <div id="status-message"></div>
     </form>
   </div>
@@ -1002,7 +1086,7 @@
     e.preventDefault();
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "資料傳送中...";
+    submitBtn.textContent = "資料寫入中...";
     statusMsg.style.display = "none";
 
     const payload = {
@@ -1048,7 +1132,7 @@
     })
     .finally(() => {
       submitBtn.disabled = false;
-      submitBtn.textContent = "送出並記錄";
+      submitBtn.textContent = "送出並寫入手帳";
     });
   });
 
@@ -1080,7 +1164,7 @@
         renderBudgetSummary();
       })
       .catch(err => {
-        const errHtml = `<div class="loading-text" style="color:#dc2626;">❌ 讀取失敗：${err.message}</div>`;
+        const errHtml = `<div class="loading-text" style="color:#B91C1C;">❌ 讀取失敗：${err.message}</div>`;
         document.getElementById('advanceListContainer').innerHTML = errHtml;
         document.getElementById('allListContainer').innerHTML = errHtml;
         document.getElementById('budgetSummaryContainer').innerHTML = errHtml;
@@ -1091,7 +1175,6 @@
   function renderBudgetSummary() {
     const container = document.getElementById('budgetSummaryContainer');
     
-    // 計算每個支付組別的累積總開支
     const spentByCategory = {};
     configCategories.forEach(cat => { spentByCategory[cat] = 0; });
 
@@ -1103,7 +1186,6 @@
       spentByCategory[cat] += Number(rec.amount || 0);
     });
 
-    // 合併所有出現在設定或記錄中的組別
     const allCats = Array.from(new Set([...configCategories, ...Object.keys(spentByCategory)]));
 
     let totalBudgetAll = 0;
@@ -1217,7 +1299,7 @@
     });
   });
 
-  // 產生精簡版電子卡片 HTML
+  // 產生精簡版手帳單據卡片 HTML
   function buildCardHTML(rec, showReimburseBtn) {
     const cleanReimbTime = cleanTimeText(rec.reimbursedDate);
     let cardClass = '';
